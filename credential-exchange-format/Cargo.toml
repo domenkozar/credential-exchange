@@ -15,6 +15,7 @@ keywords.workspace = true
 default = ["chrono"]
 chrono = ["dep:chrono"]
 jiff = ["dep:jiff"]
+preserve-unknown = []
 zeroize = ["dep:zeroize"]
 
 [dependencies]
