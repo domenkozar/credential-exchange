@@ -39,10 +39,15 @@ jobs:
         uses: Swatinem/rust-cache@98c8021b550208e191a6a3145459bfc9fb29c4c0 # v2.8.0
 
       - name: Test
-        run: cargo test --workspace --all-features
+        run: |
+          cargo test --workspace --all-features
+          cargo test -p credential-exchange-format
 
       - name: Test with jiff time backend
         run: cargo test -p credential-exchange-format -p credential-exchange-protocol --no-default-features --features credential-exchange-format/jiff,credential-exchange-protocol/jiff
+
+      - name: Test date cleanup with jiff
+        run: cargo test -p credential-exchange-format --no-default-features --features jiff,zeroize
 
       - name: Install cargo-llvm-cov
         if: ${{ matrix.os=='ubuntu-24.04' }}

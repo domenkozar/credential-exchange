@@ -15,6 +15,7 @@ keywords.workspace = true
 default = ["chrono"]
 chrono = ["dep:chrono"]
 jiff = ["dep:jiff"]
+zeroize = ["dep:zeroize"]
 
 [dependencies]
 chrono = { version = "0.4", features = [
@@ -27,3 +28,4 @@ jiff = { version = "1", default-features = false, features = [
 data-encoding = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+zeroize = { version = "1.8", features = ["derive"], optional = true }
